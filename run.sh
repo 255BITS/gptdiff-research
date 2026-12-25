@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Loop gptdiff on an example directory until you Ctrl-C.
+# Loop patchling (formerly gptdiff) on an example directory until you Ctrl-C.
 #
 # Each example directory contains:
 #   - a `prompt` file       (the instruction sent to the AI each iteration)
@@ -33,12 +33,13 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DIR="$(cd "$DIR" && pwd)"
 
 # Load .env from the script directory if the key isn't already in the environment.
-if [[ -z "${GPTDIFF_LLM_API_KEY:-}" && -f "$SCRIPT_DIR/.env" ]]; then
+# patchling still reads the older GPTDIFF_* names, so an existing .env keeps working.
+if [[ -z "${PATCHLING_LLM_API_KEY:-${GPTDIFF_LLM_API_KEY:-}}" && -f "$SCRIPT_DIR/.env" ]]; then
   set -a; source "$SCRIPT_DIR/.env"; set +a
 fi
 
-if [[ -z "${GPTDIFF_LLM_API_KEY:-}" ]]; then
-  echo "ERROR: GPTDIFF_LLM_API_KEY not set. Copy .env.example to .env and fill it in." >&2
+if [[ -z "${PATCHLING_LLM_API_KEY:-${GPTDIFF_LLM_API_KEY:-}}" ]]; then
+  echo "ERROR: PATCHLING_LLM_API_KEY not set. Copy .env.example to .env and fill it in." >&2
   exit 1
 fi
 
@@ -55,7 +56,7 @@ LIMIT="${ITERS:-0}"
 while true; do
   i=$((i+1))
   echo "=== iteration $i ($(basename "$DIR")) ==="
-  gptdiff "$PROMPT" --apply --verbose "${MODEL_FLAG[@]}"
+  patchling "$PROMPT" --apply --verbose "${MODEL_FLAG[@]}"
 
   if [[ "$LIMIT" -gt 0 && "$i" -ge "$LIMIT" ]]; then
     echo "=== stopped after $LIMIT iterations ==="
