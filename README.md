@@ -1,9 +1,10 @@
 # gptdiff-research
 
-Short examples of using [**gptdiff**](https://github.com/255BITS/gptdiff)
-to iteratively improve a file by running the same prompt in a loop.
+Short examples of using [**patchling**](https://github.com/255BITS/patchling-py)
+(formerly gptdiff) to iteratively improve a file by running the same prompt in
+a loop.
 
-`gptdiff` is a command-line tool. You give it a prompt; it reads every file
+`patchling` is a command-line tool. You give it a prompt; it reads every file
 in a directory, asks an AI to write a diff that changes those files, and
 applies the diff. Run it in a loop and the AI sees its own previous output
 each pass — so it keeps refining.
@@ -22,7 +23,7 @@ Each example lives in its own subdirectory:
 git clone https://github.com/255BITS/gptdiff-research
 cd gptdiff-research
 
-pip install -r requirements.txt        # installs gptdiff
+pip install -r requirements.txt        # installs patchling (Python 3.10+)
 
 cp .env.example .env                   # put your API key in .env
 $EDITOR .env
@@ -72,7 +73,7 @@ Stop the loop with **Ctrl-C** when the picks look good. To start over,
 [ everything in <directory> ]  →  AI  →  diff  →  applied to <directory>
 ```
 
-`gptdiff` sees every text file in the target directory **except** anything
+`patchling` sees every text file in the target directory **except** anything
 listed in `.gitignore` or `.gptignore`. It returns a unified diff and
 `--apply` applies it.
 
@@ -136,4 +137,4 @@ Good fit: picking, planning, designing, naming, comparing, drafting.
 
 ## Credits
 
-[gptdiff](https://github.com/255BITS/gptdiff) by 255BITS.
+[patchling](https://github.com/255BITS/patchling-py) by 255BITS.
